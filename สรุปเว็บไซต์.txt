@@ -1,0 +1,78 @@
+================================================================================
+  สรุปเว็บไซต์ — Portfolio | Full-stack (React + Node.js + MongoDB)
+================================================================================
+
+1. ภาพรวม
+--------------------------------------------------------------------------------
+
+ประเภทเว็บ     : พอร์ตโฟลิโอนักพัฒนาเว็บ (Frontend Developer / UX Focused)
+ภาษา          : ไทย (lang="th")
+จุดประสงค์    : หน้าแนะนตัวออนไลน์ แสดงประสบการณ์ ทักษะ ผลงาน และช่องทางติดต่อ
+
+สแต็กเทคโนโลยี:
+  - Frontend : React (Vite)
+  - Backend  : Node.js + Express
+  - Database : MongoDB (Mongoose)
+
+โครงสร้างโฟลเดอร์:
+  frontend/   แอป React — UI และเรียก API
+  backend/    REST API — อ่าน/เขียนข้อมูล MongoDB
+  legacy/     ไฟล์ index.html และ style.css เดิม (อ้างอิง)
+
+วิธีเปิดใช้   :
+  npm run install:all
+  npm run seed          (ต้องมี MongoDB ทำงานอยู่)
+  npm run dev           (เปิด API :5000 และ React :5173)
+
+
+2. API (Backend)
+--------------------------------------------------------------------------------
+
+GET  /api/health       — ตรวจสอบสถานะ
+GET  /api/profile      — โปรไฟล์ hero + สถิติ
+GET  /api/experience   — timeline ประสบการณ์
+GET  /api/skills       — การ์ดทักษะ + progress
+GET  /api/projects     — ผลงาน (รองรับ ?type=web-app)
+GET  /api/contact      — อีเมล / LinkedIn / GitHub
+POST /api/messages     — ฟอร์มส่งข้อความ (บันทึกใน collection contact_submissions)
+
+แก้ข้อมูลตัวอย่าง: backend/src/seed.js แล้วรัน npm run seed
+
+
+3. Frontend (React)
+--------------------------------------------------------------------------------
+
+คอมโพเนนต์หลัก:
+  Header, Hero, Experience, Skills, Projects, Footer, ContactForm
+
+ข้อมูลโหลดจาก API ตอนเปิดหน้า (ไม่ hardcode ใน HTML อีกต่อไป)
+
+ฟีเจอร์ที่คงไว้จากเวอร์ชันเดิม:
+  - ธีมสว่าง/มืด (localStorage)
+  - Typing headline, scroll reveal, ตัวนับสถิติ
+  - กรองผลงาน, 3D tilt, particles, cursor glow
+  - ปุ่มกลับขึ้นด้านบน, scroll progress
+
+ฟีเจอร์ใหม่:
+  - ฟอร์มติดต่อส่งข้อความไป MongoDB ผ่าน POST /api/messages
+
+
+4. การปรับแต่ง
+--------------------------------------------------------------------------------
+
+ข้อมูลใน MongoDB:
+  - แก้ seed.js แล้ว npm run seed
+  - หรือแก้ใน MongoDB Compass ที่ database "portfolio"
+
+สีและสไตล์:
+  - frontend/src/App.css (คัดลอกจาก style.css เดิม + สไตล์ฟอร์ม)
+
+Environment (backend/.env):
+  PORT=5000
+  MONGODB_URI=mongodb://127.0.0.1:27017/portfolio
+  CLIENT_URL=http://localhost:5173
+
+
+================================================================================
+  อัปเดต: พฤษภาคม 2026 | React + Node.js + MongoDB
+================================================================================
